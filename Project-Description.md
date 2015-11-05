@@ -17,11 +17,11 @@ The currently consists of 4 modules:
 
 The Client handles communication with the Server. It has one command line parameter, which is the address of the server one wants to connect to.
 The Client first asks the user for a username and sends it to the Server.
-The Server sends a message to all other connected clients through a WebSocket notifying that a user with the given name has connected.
+The Server sends a message to all other connected clients through a ServerSentEvent notifying that a user with the given name has connected.
 The Server also asks the Backend for history of messages sent before the Client connected which are then returned to the Client.
-Then the client also connects to the WebSocket, receiving all broadcasted messages.
+Then the client also connects to the SSE broadcaster, receiving all broadcasted messages.
 Now, whenever the user types a message and hits enter, it will be broadcasted to all listeners.
-This is like a notification pattern, but the keepalive signals are handled by the WebSocket implementation.
+This is like a notification pattern, but the keepalive signals are handled by the SSE implementation.
 
 The Client is only aware of the REST endpoints the Server provides and has to request resources by itself.
-So, generally, the notion of WebSockets defies the core principle of Web Services, that they never respond by themselves.
+So, generally, the notion of SSE defies the core principle of Web Services, that they never respond by themselves.
